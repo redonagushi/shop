@@ -1,4 +1,4 @@
-package entities;
+package com.sda.shopzilla.shopzilla.entities;
 
 public class OrderProduct {
     int Id;
