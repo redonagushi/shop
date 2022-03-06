@@ -26,7 +26,7 @@ public class User {
     private String Name;
 
     @Column(name = "Surname", length = 10)
-    private int Surname;
+    private String Surname;
 
     @Column(name = "Email", length = 10)
     private String Email;

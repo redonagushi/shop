@@ -25,7 +25,7 @@ public class Order {
     @Column(name = "userId", length = 20)
     private int userId;
 
-    @Column(name = "total", length = 200)
-    private int total;
+    @Column(name = "totalCost", length = 200)
+    private int totalCost;
 
 }
