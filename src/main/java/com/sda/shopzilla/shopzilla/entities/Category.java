@@ -5,10 +5,8 @@ import lombok.Data;
 import lombok.Generated;
 import lombok.NoArgsConstructor;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
+import java.util.List;
 
 @Entity
 @Table(name = "Category")
@@ -20,10 +18,12 @@ public class Category {
 
     @Id
     @Column(name = "id", length = 10)
-    private int id;
+    private Integer id;
 
     @Column(name = "Name", length = 10)
     private String Name;
 
+    @OneToMany(mappedBy="category")
+    private List<Product> product;
 
 }

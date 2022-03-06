@@ -5,10 +5,7 @@ import lombok.Data;
 import lombok.Generated;
 import lombok.NoArgsConstructor;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 @Data
 @AllArgsConstructor
@@ -20,7 +17,7 @@ public class Product {
 
     @Id
     @Column(name = "id", length = 10)
-    private int id;
+    private Integer id;
 
     @Column(name = "Title", length = 20)
     private String Title;
@@ -36,5 +33,13 @@ public class Product {
 
     @Column(name = "categoryId", length = 100)
     private int categoryId;
+
+    @ManyToOne
+    @JoinColumn(name="category_id", nullable=false)
+    private Category category ;
+
+    @ManyToOne
+    @JoinColumn(name="producer_id", nullable=false)
+    private Producer producer ;
 
 }

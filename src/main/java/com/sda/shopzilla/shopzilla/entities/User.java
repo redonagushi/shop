@@ -5,10 +5,8 @@ import lombok.Data;
 import lombok.Generated;
 import lombok.NoArgsConstructor;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
+import java.util.List;
 
 @Entity
 @Table(name = "User")
@@ -20,7 +18,7 @@ public class User {
 
     @Id
     @Column(name = "id", length = 10)
-    private int id;
+    private Integer id;
 
     @Column(name = "Name", length = 10)
     private String Name;
@@ -36,6 +34,13 @@ public class User {
 
     @Column(name = "Username", length = 10)
     private String Username;
+
+    @OneToMany(mappedBy="user")
+    private List<User> users;
+
+    @ManyToOne
+    @JoinColumn(name="role_id", nullable=false)
+    private Role role ;
 
 }
 
