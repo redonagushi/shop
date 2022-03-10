@@ -28,4 +28,5 @@ public class Order {
     @Column(name = "totalCost", length = 200)
     private int totalCost;
 
+
 }
