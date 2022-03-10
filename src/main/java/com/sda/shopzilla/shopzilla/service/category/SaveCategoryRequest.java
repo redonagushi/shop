@@ -1,0 +1,10 @@
+package com.sda.shopzilla.shopzilla.service.category;
+
+import lombok.Data;
+
+import java.util.UUID;
+@Data
+public class SaveCategoryRequest {
+    private UUID id = UUID.fromString("00000000-0000-0000-0000-000000000000");
+    protected String name;
+}

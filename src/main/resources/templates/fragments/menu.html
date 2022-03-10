@@ -2,7 +2,7 @@
   <div class="container">
     <div class="row">
       <div class="col-md-3 col-xs-2">
-        <div id="fh5co-logo"><a href="index.html">Shop.</a></div>
+        <div id="fh5co-logo"><a href="/">ShopZilla</a></div>
       </div>
       <div class="col-md-6 col-xs-6 text-center menu-1">
         <ul>
@@ -15,16 +15,17 @@
         <ul>
           <li class="search">
             <div class="input-group">
-              <input type="text" placeholder="Search..">
-              <span class="input-group-btn">
-						        <button class="btn btn-primary" type="button"><i class="icon-search"></i></button>
-						      </span>
+              <form th:action="@{/products}" th:object="${filter}" method="post">
+                <input type="text" th:field="*{query}" placeholder="Search..">
+                <span class="input-group-btn">
+                  <button class="btn btn-primary" type="submit"><i class="icon-search"></i></button>
+                </span>
+              </form>
             </div>
           </li>
           <li class="shopping-cart"><a href="#" class="cart"><span><small>0</small><i class="icon-shopping-cart"></i></span></a></li>
         </ul>
       </div>
     </div>
-
   </div>
 </nav>

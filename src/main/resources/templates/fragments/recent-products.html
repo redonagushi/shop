@@ -1,0 +1,39 @@
+<div id="recent" style="margin-top: 12rem" th:fragment="recent-products" >
+    <div class="container">
+        <div class="row animate-box">
+            <div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+                <h2>Recent Products.</h2>
+                <p>This are our recent products.</p>
+            </div>
+        </div>
+
+        <div class="row" th:if="${recentProducts != null && recentProducts.size() > 0}">
+            <div class="col-md-4 text-center animate-box" th:each="product: ${recentProducts}">
+                <div class="product">
+                    <div class="product-grid" th:style="'background-image:url(images/' + ${product.image} + ');'">
+                        <span th:if="${product.sale}" class="sale">Sale</span>
+                        <div class="inner">
+                            <p>
+                                <a href="/cart" class="icon"><i class="icon-shopping-cart"></i></a>
+                                <a th:href="'/product-detail/' + ${product.id}" class="icon"><i class="icon-eye"></i></a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h3><a href="single.html" th:text="${product.name}"></a></h3>
+                        <del th:if="${product.sale}" th:text="'$' + ${product.price}" style="color: lightgray"></del>
+                        <span class="price" th:text="'$' + ${product.sale ? product.salePrice : product.price}"></span>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" th:if="${recentProducts == null || recentProducts.size() < 1}">
+            <div class="col-12">
+                <div class="alert alert-warning" role="alert">
+                    There are no recent products!
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

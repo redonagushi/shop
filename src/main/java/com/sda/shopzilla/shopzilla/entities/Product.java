@@ -1,40 +1,70 @@
 package com.sda.shopzilla.shopzilla.entities;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.Generated;
-import lombok.NoArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.*;
+import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.Type;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
 
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
-@Generated
 @Entity
-@Table(name = "Product")
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Generated
+@Table(name = "sz_product")
 public class Product {
 
     @Id
-    @Column(name = "id", length = 10)
-    private int id;
+    @GeneratedValue(generator = "uuid2")
+    @GenericGenerator(name="uuid2", strategy = "uuid2")
+    @Column(name = "id", updatable = false, nullable = false)
+    @Type(type = "org.hibernate.type.UUIDCharType")
+    protected UUID id;
 
-    @Column(name = "Title", length = 20)
-    private String Title;
+    @Column(name = "name")
+    protected String name;
 
-    @Column(name = "Description", length = 200)
-    private String Description;
+    @Column(name = "description")
+    protected String description;
 
-    @Column(name = "Price", length = 5)
-    private int Price;
+    @Column(name = "price")
+    protected double price = 0;
 
-    @Column(name = "imageUrl", length = 100)
-    private String imageUrl;
+    @Column(name = "image")
+    protected String image;
 
-    @Column(name = "categoryId", length = 100)
-    private int categoryId;
+    @Column(name = "sale")
+    protected boolean sale = false;
 
+    @Column(name = "sale_price")
+    protected double salePrice = 0;
+
+    @Column(name = "views")
+    protected int views = 0;
+
+    @Column(name = "featured")
+    protected boolean featured = false;
+
+    @Column(name = "featured_image")
+    protected String featureImage;
+
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
+    @Column(name = "category_id")
+    @Type(type = "org.hibernate.type.UUIDCharType")
+    protected UUID categoryId;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(insertable = false, updatable = false, name = "category_id")
+    protected Category category;
 }

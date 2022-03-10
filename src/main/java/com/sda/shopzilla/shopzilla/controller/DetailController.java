@@ -7,6 +7,6 @@ public class DetailController {
     @GetMapping("/details")
     public String index() {
 
-        return "details";
+        return "product-detail";
     }
 }
