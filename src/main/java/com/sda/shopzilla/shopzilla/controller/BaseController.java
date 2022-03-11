@@ -1,5 +1,6 @@
 package com.sda.shopzilla.shopzilla.controller;
 
+import com.sda.shopzilla.shopzilla.dto.Cart;
 import com.sda.shopzilla.shopzilla.service.category.CategoryService;
 import com.sda.shopzilla.shopzilla.service.product.ProductService;
 import com.sda.shopzilla.shopzilla.utils.ProductListFilter;
@@ -19,5 +20,13 @@ public class BaseController {
     public void initModelMap(ModelMap map) {
         map.addAttribute("rootCategories", categoryService.getRootCategories());
         map.addAttribute("filter", new ProductListFilter());
+    }
+
+    public void loadCart(ModelMap model, Cart cart) {
+        if (cart != null) {
+            model.addAttribute("cart", cart);
+        } else {
+            model.addAttribute("cart", new Cart());
+        }
     }
 }
