@@ -6,12 +6,10 @@ import com.sda.shopzilla.shopzilla.service.product.ProductService;
 import com.sda.shopzilla.shopzilla.utils.ProductListFilter;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
+@SessionAttributes("cart")
 public class ProductController extends BaseController {
 
     public ProductController(ProductService productService, CategoryService categoryService) {
