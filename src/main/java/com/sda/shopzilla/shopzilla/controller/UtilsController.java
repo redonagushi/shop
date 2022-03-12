@@ -8,10 +8,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.SessionAttributes;
 
 
 @RestController
-@RequestMapping("/utils")
+@SessionAttributes(value = {"cart", "filter"})
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class UtilsController {
     protected @NonNull ProductService propertyService;
