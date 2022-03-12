@@ -1,4 +1,4 @@
-<div id="recent" style="margin-top: 12rem" th:fragment="recent-products">
+<div id="recent" style="margin-top: 12rem;" th:fragment="recent-products">
     <div class="container">
         <div class="row animate-box">
             <div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
@@ -12,31 +12,31 @@
                 <div class="product">
                     <div class="product-grid" th:style="'background-image:url(images/' + ${product.image} + ');'">
                         <span th:if="${product.sale}" class="sale">Sale</span>
-                        <form action="/cart/add" method="post" id="">
-                            <div class="inner">
+                        <div class="inner">
+                            <form action="/cart/add" method="post" id="">
+                                <div class="inner">
+                                    <p>
+                                        <input type="hidden" name="quantity" value="1">
+                                        <input type="hidden" name="id" th:value="${product.id}">
+                                        <input type="hidden" name="returnUrl" th:value="'/product-detail/' + ${product.id}">
+                                        <a href="#" class="icon" onclick="$(this).closest('form').submit()"><i
+                                                class="icon-shopping-cart"></i></a>
 
-                                <p>
-
-
-                                    <input type="hidden" name="quantity" value="1">
-                                    <input type="hidden" name="id" th:value="${product.id}">
-                                    <input type="hidden" name="returnUrl" th:value="'/product-detail/' + ${product.id}">
-                                    <a href="#" class="icon" onclick="$(this).closest('form').submit()"><i
-                                            class="icon-shopping-cart"></i></a>
-
-
-                                    <a th:href="'/product-detail/' + ${product.id}" class="icon"><i
-                                            class="icon-eye"></i></a>
-                                </p>
-                            </div>
-                        </form>
-                        <div class="desc">
-                            <h3><a th:href="'/product-detail/' + ${product.id}" th:text="${product.name}"></a></h3>
-                            <del th:if="${product.sale}" th:text="'$' + ${product.price}"
-                                 style="color: lightgray"></del>
-                            <span class="price"
-                                  th:text="'$' + ${product.sale ? product.salePrice : product.price}"></span>
+                                        <a th:href="'/product-detail/' + ${product.id}" class="icon"><i
+                                                class="icon-eye"></i></a>
+                                    </p>
+                                </div>
+                            </form>
                         </div>
+
+
+                    </div>
+                    <div class="desc">
+                        <h3><a th:href="'/product-detail/' + ${product.id}" th:text="${product.name}"></a></h3>
+                        <del th:if="${product.sale}" th:text="'$' + ${product.price}"
+                             style="color: lightgray"></del>
+                        <span class="price"
+                              th:text="'$' + ${product.sale ? product.salePrice : product.price}"></span>
                     </div>
                 </div>
             </div>
