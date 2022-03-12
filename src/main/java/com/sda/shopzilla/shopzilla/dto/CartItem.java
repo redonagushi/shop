@@ -11,6 +11,7 @@ import java.util.UUID;
 public class CartItem {
     private UUID productId;
     private String productName;
+    private String productImage;
     private int quantity = 0;
     private Double price;
 }

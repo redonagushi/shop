@@ -17,7 +17,7 @@ public class CartServiceImpl implements CartService{
         if (request == null || request.getId() == null) return false;
         return productRepository.findById(request.getId())
                 .map(o -> {
-                    cart.addProduct(o.getId(), o.getName(), o.getPrice(), request.getQuantity());
+                    cart.addProduct(o.getId(), o.getName(), o.getPrice(), o.getImage(), request.getQuantity());
                     return true;
                 })
                 .orElse(false);

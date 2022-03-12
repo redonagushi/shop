@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="fragments/head ::head" ></head>
+<head th:replace="fragments/head ::head"></head>
 <body>
 
 <div id="page">
@@ -9,50 +9,58 @@
 
 
     <div class="container">
-        <table id="cart" class="table table-hover table-condensed">
+        <table id="cart" class="table table-hover table-condensed" th:if="${cart != null && cart.size() > 0}">
             <thead>
-            <tr>
-                <th style="width:50%">Product</th>
-                <th style="width:10%">Price</th>
-                <th style="width:8%">Quantity</th>
-                <th style="width:22%" class="text-center">Subtotal</th>
-                <th style="width:10%"></th>
-            </tr>
+                <tr>
+                    <th style="width:50%">Product</th>
+                    <th style="width:10%">Price</th>
+                    <th style="width:8%">Quantity</th>
+                    <th style="width:22%" class="text-center">Subtotal</th>
+                    <th style="width:10%"></th>
+                </tr>
             </thead>
             <tbody>
-            <tr>
-                <td data-th="Product">
-                    <div class="row">
-                        <div class="col-sm-2 hidden-xs"><img src="http://placehold.it/100x100" alt="..." class="img-responsive"/></div>
-                        <div class="col-sm-10">
-                            <h4 class="nomargin">Product 1</h4>
-                            <p>Quis aute iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Lorem ipsum dolor sit amet.</p>
+                <tr th:each="product: ${cart.items()}">
+                    <td data-th="Product" style="vertical-align: middle">
+                        <div class="row">
+                            <div class="col-sm-2 hidden-xs"><img th:src="'/images/' + ${product.productImage}" th:alt="${product.productName}"
+                                                                 class="img-responsive"/></div>
+                            <div class="col-sm-10">
+                                <h5 style="margin-bottom: 0;" class="nomargin" th:text="${product.productName}"></h5>
+                            </div>
                         </div>
-                    </div>
-                </td>
-                <td data-th="Price">$1.99</td>
-                <td data-th="Quantity">
-                    <input type="number" class="form-control text-center" value="1">
-                </td>
-                <td data-th="Subtotal" class="text-center">1.99</td>
-                <td class="actions" data-th="">
-                    <button class="btn btn-info btn-sm"><i class="fa fa-refresh"></i></button>
-                    <button class="btn btn-danger btn-sm"><i class="fa fa-trash-o"></i></button>
-                </td>
-            </tr>
+                    </td>
+                    <td data-th="Price" th:text="'$ ' + ${product.price}" style="vertical-align: middle"></td>
+                    <td data-th="Quantity" style="vertical-align: middle">
+                        <input type="number" class="form-control text-center input-sm" min="0" th:value="${product.quantity}" />
+                    </td>
+                    <td data-th="Subtotal" class="text-center" style="vertical-align: middle" th:text="${product.quantity * product.price} + ' $'"></td>
+                    <td class="actions" data-th="" style="vertical-align: middle">
+                        <button class="btn btn-info btn-sm"><i class="fa fa-refresh"></i></button>
+                        <button class="btn btn-danger btn-sm"><i class="fa fa-trash-o"></i></button>
+                    </td>
+                </tr>
             </tbody>
             <tfoot>
-            <tr class="visible-xs">
-                <td class="text-center"><strong>Total 1.99</strong></td>
-            </tr>
-            <tr>
-                <td><a href="#" class="btn btn-warning"><i class="fa fa-angle-left"></i> Continue Shopping</a></td>
-                <td colspan="2" class="hidden-xs"></td>
-                <td class="hidden-xs text-center"><strong>Total $1.99</strong></td>
-                <td><a href="#" class="btn btn-success btn-block">Checkout <i class="fa fa-angle-right"></i></a></td>
-            </tr>
+                <tr class="visible-xs">
+                    <td class="text-center"><strong th:text="'Total: ' + ${cart.total} + ' $'"></strong></td>
+                </tr>
+                <tr>
+                    <td><a href="/products" class="btn btn-warning"><i class="fa fa-angle-left"></i> Continue Shopping</a></td>
+                    <td colspan="2" class="hidden-xs"></td>
+                    <td class="hidden-xs text-center"><strong th:text="'Total: ' + ${cart.total} + ' $'"></strong></td>
+                    <td><a href="#" class="btn btn-success btn-block">Checkout <i class="fa fa-angle-right"></i></a></td>
+                </tr>
             </tfoot>
         </table>
+
+        <div class="row" th:if="${cart== null || cart.size() < 1}">
+            <div class="col-12">
+                <div class="alert alert-warning" role="alert">
+                    There are no product in your cart. Add some exploring our products!
+                </div>
+            </div>
+        </div>
     </div>
 
 

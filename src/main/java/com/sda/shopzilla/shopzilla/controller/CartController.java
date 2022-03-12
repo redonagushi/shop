@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
 @Controller
-@SessionAttributes("cart")
-public class CartController {
+@SessionAttributes(value = {"cart", "filter"})
+public class CartController extends BaseController {
     protected final CartService cartService;
 
     public CartController(CartService cartService) {

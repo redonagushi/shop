@@ -9,22 +9,25 @@ import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@SessionAttributes("cart")
+@SessionAttributes(value = {"cart", "filter"})
 public class ProductController extends BaseController {
 
+    protected final ProductService productService;
+    protected final CategoryService categoryService;
+
     public ProductController(ProductService productService, CategoryService categoryService) {
-        super(productService, categoryService);
+        this.productService = productService;
+        this.categoryService = categoryService;
     }
 
     @GetMapping("/products")
     public String getProducts(ModelMap modelMap, ProductListFilter filter) {
-        initModelMap(modelMap);
         return filterProducts(filter, modelMap);
     }
 
     @PostMapping("/products")
     public String filterProducts(@ModelAttribute ProductListFilter filter, ModelMap model) {
-        initModelMap(model);
+
         model.addAttribute("products", productService.getProducts(filter));
         model.addAttribute("filter", filter);
         model.addAttribute("categories", categoryService.getCategories());
@@ -33,16 +36,13 @@ public class ProductController extends BaseController {
 
     @GetMapping("/product-detail/{id}")
     public String productDetail(@PathVariable String id, ModelMap modelMap) {
-        initModelMap(modelMap);
         Product product = productService.getProductById(id);
         modelMap.addAttribute("product", product);
         return "product-detail";
     }
 
     @GetMapping("/products/category/{id}")
-    public String filterByCategory(@PathVariable String id, ModelMap modelMap) {
-        initModelMap(modelMap);
-        ProductListFilter filter = new ProductListFilter();
+    public String filterByCategory(@PathVariable String id, ModelMap modelMap, @ModelAttribute("filter") ProductListFilter filter) {
         filter.setCategoryId(id);
         return filterProducts(filter, modelMap);
     }

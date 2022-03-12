@@ -18,7 +18,11 @@ public class Cart {
         return items.size();
     }
 
-    public void addProduct(UUID id, String name, Double price, Integer quantity) {
+    public List<CartItem> items() {
+        return new ArrayList<>(items);
+    }
+
+    public void addProduct(UUID id, String name, Double price, String image, Integer quantity) {
         Optional<CartItem> item = items.stream().filter(o -> id != null && id.equals(o.getProductId())).findFirst();
         if (item.isPresent()) {
             items.forEach(o -> {
@@ -32,6 +36,7 @@ public class Cart {
                     .productId(id)
                     .productName(name)
                     .quantity(quantity)
+                    .productImage(image)
                     .price(price)
                     .build();
             items.add(newItem);

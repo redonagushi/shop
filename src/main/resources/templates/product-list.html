@@ -41,10 +41,24 @@
                         <div class="product-grid" th:style="'background-image:url(images/' + ${product.image} + ');'">
                             <span th:if="${product.sale}" class="sale">Sale</span>
                             <div class="inner">
-                                <p>
-                                    <a href="/cart" class="icon"><i class="icon-shopping-cart"></i></a>
-                                    <a th:href="'/product-detail/' + ${product.id}" class="icon"><i class="icon-eye"></i></a>
-                                </p>
+                                <form action="/cart/add" method="post" id="">
+                                    <div class="inner">
+
+                                        <p>
+
+
+                                            <input type="hidden" name="quantity" value="1">
+                                            <input type="hidden" name="id" th:value="${product.id}">
+                                            <input type="hidden" name="returnUrl" th:value="'/product-detail/' + ${product.id}">
+                                            <a href="#" class="icon" onclick="$(this).closest('form').submit()"><i
+                                                    class="icon-shopping-cart"></i></a>
+
+
+                                            <a th:href="'/product-detail/' + ${product.id}" class="icon"><i
+                                                    class="icon-eye"></i></a>
+                                        </p>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                         <div class="desc">
