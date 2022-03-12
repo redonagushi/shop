@@ -1,10 +1,7 @@
 package com.sda.shopzilla.shopzilla.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.Generated;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.Type;
 
@@ -12,32 +9,34 @@ import javax.persistence.*;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
-@Generated
 @Entity
-@Table(name = "Product")
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Generated
+@Table(name = "sz_product")
 public class Product {
 
     @Id
     @GeneratedValue(generator = "uuid2")
-    @GenericGenerator(name = "uuid2", strategy = "uuid2")
+    @GenericGenerator(name="uuid2", strategy = "uuid2")
     @Column(name = "id", updatable = false, nullable = false)
     @Type(type = "org.hibernate.type.UUIDCharType")
     protected UUID id;
 
-    @Column(name = "description")
-    private String title;
+    @Column(name = "name")
+    protected String name;
 
     @Column(name = "description")
-    private String description;
+    protected String description;
 
     @Column(name = "price")
-    private int price;
+    protected double price = 0;
 
     @Column(name = "image")
-    private String image;
+    protected String image;
 
     @Column(name = "sale")
     protected boolean sale = false;
@@ -50,6 +49,9 @@ public class Product {
 
     @Column(name = "featured")
     protected boolean featured = false;
+
+    @Column(name = "featured_image")
+    protected String featureImage;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -65,5 +67,4 @@ public class Product {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(insertable = false, updatable = false, name = "category_id")
     protected Category category;
-
 }
