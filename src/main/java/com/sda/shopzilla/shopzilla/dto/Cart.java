@@ -51,6 +51,6 @@ public class Cart {
     }
 
     private void updateTotal() {
-        total = items.stream().mapToDouble(CartItem::getPrice).sum();
+        total = items.stream().mapToDouble(o -> o.getPrice() * o.getQuantity()).sum();
     }
 }
