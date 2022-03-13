@@ -24,8 +24,14 @@ public class CartController extends BaseController {
     }
 
     @PostMapping("/cart/add")
-    public String index(AddItemRequest request, @ModelAttribute("cart") Cart cart) {
+    public String update(AddItemRequest request, @ModelAttribute("cart") Cart cart) {
         cartService.addToCart(request, cart);
+        return String.format("redirect:%s", request.getReturnUrl());
+    }
+
+    @PostMapping("/cart/delete")
+    public String delete(AddItemRequest request, @ModelAttribute("cart") Cart cart) {
+        cartService.removeFromCart(request, cart);
         return String.format("redirect:%s", request.getReturnUrl());
     }
 }

@@ -22,12 +22,12 @@ public class Cart {
         return new ArrayList<>(items);
     }
 
-    public void addProduct(UUID id, String name, Double price, String image, Integer quantity) {
+    public void addProduct(UUID id, String name, Double price, String image, AddItemRequest request) {
         Optional<CartItem> item = items.stream().filter(o -> id != null && id.equals(o.getProductId())).findFirst();
         if (item.isPresent()) {
             items.forEach(o -> {
                 if (id.equals(o.getProductId())) {
-                    o.setQuantity(o.getQuantity() + quantity);
+                    o.setQuantity(request.isClear() ? request.getQuantity(): o.getQuantity() + request.getQuantity());
                 }
             });
         }
@@ -35,7 +35,7 @@ public class Cart {
             CartItem newItem = CartItem.builder()
                     .productId(id)
                     .productName(name)
-                    .quantity(quantity)
+                    .quantity(request.getQuantity())
                     .productImage(image)
                     .price(price)
                     .build();

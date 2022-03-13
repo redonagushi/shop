@@ -5,4 +5,5 @@ import com.sda.shopzilla.shopzilla.dto.Cart;
 
 public interface CartService {
     public boolean addToCart(AddItemRequest request, Cart cart);
+    public boolean removeFromCart(AddItemRequest request, Cart cart);
 }

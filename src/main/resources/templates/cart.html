@@ -32,12 +32,23 @@
                     </td>
                     <td data-th="Price" th:text="'$ ' + ${product.price}" style="vertical-align: middle"></td>
                     <td data-th="Quantity" style="vertical-align: middle">
-                        <input type="number" class="form-control text-center input-sm" min="0" th:value="${product.quantity}" />
+                        <input type="number" th:class="'form-control text-center input-sm quantity-' + ${product.productId}" min="0" th:value="${product.quantity}" />
                     </td>
                     <td data-th="Subtotal" class="text-center" style="vertical-align: middle" th:text="${product.quantity * product.price} + ' $'"></td>
                     <td class="actions" data-th="" style="vertical-align: middle">
-                        <button class="btn btn-info btn-sm"><i class="fa fa-refresh"></i></button>
-                        <button class="btn btn-danger btn-sm"><i class="fa fa-trash-o"></i></button>
+                        <form action="/cart/add" method="post" th:class="'edit-' + ${product.productId}">
+                            <input type="hidden" th:class="'form-quantity-' + ${product.productId}" name="quantity" value="1">
+                            <input type="hidden" name="id" class="id"  th:value="${product.productId}">
+                            <input type="hidden" name="returnUrl" th:value="'/cart'">
+                            <input type="hidden" name="clear" value="true">
+                            <a href="#" class="btn btn-info btn-xs btn-edit" th:data-id="${product.productId}"><i class="icon-edit"></i></a>
+                        </form>
+
+                        <form action="/cart/delete" method="post" th:class="'delete-' + ${product.productId}">
+                            <input type="hidden" name="id" class="id"  th:value="${product.productId}">
+                            <input type="hidden" name="returnUrl" th:value="'/cart'">
+                            <a href="#" class="btn btn-danger btn-xs btn-delete" th:data-id="${product.productId}"><i class="icon-trash2"></i></a>
+                        </form>
                     </td>
                 </tr>
             </tbody>
@@ -66,6 +77,38 @@
 
     <footer th:replace="fragments/footer :: footer"></footer>
 </div>
+<div th:replace="fragments/scripts :: scripts"></div>
+<script>
+    $(function(){
+        $(".btn-edit").on("click", function(ev) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            var id = $(this).data("id");
+            if(id == null ||id === 'undefined') {
+                alert("Product id not found!");
+                return
+            }
+            var value = $(".quantity-" + id).val();
+            $(".form-quantity-" + id).val(value);
+            $(".edit-" + id).submit();
+        })
 
+        $(".btn-delete").on("click", function(ev) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            var id = $(this).data("id");
+
+            if(id == null ||id === 'undefined') {
+                alert("Product id not found!");
+                return
+            }
+
+            if (confirm("Are you sure you want to delete the product?")) {
+                $(".delete-" + id).submit();
+            }
+
+        })
+    });
+</script>
 </body>
 </html>
