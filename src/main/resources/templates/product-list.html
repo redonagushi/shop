@@ -1,0 +1,89 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head ::head" ></head>
+<body>
+
+<div id="page">
+    <nav th:replace="fragments/menu :: menu"></nav>
+    <div id="fh5co-product">
+        <div class="container">
+
+            <div class="row animate-box">
+                <div class="col-md-8 col-md-offset-2 text-center">
+                    <h2>Products</h2>
+                    <p>List of our products</p>
+                </div>
+            </div>
+
+            <div class="row animate-box" style="margin-bottom: 5rem;" th:if="${filter != null && (!#strings.isEmpty(filter.query) || !#strings.isEmpty(filter.categoryId))}">
+                <div
+                        class="col-md-12 text-center fh5co-product">
+
+                                    <span class="shop-p__meta-text-1"
+                                          th:text="'FOUND ' + ${products.size()} + ' PRODUCTS'"></span>
+                    <div class="shop-p__meta-text-2">
+
+                        <span>Related Searches:</span>
+
+                        <a class="gl-tag btn--e-brand-shadow" href="#"
+                           th:if="${!#strings.isEmpty(filter.query)}" th:text="${filter.query}"></a>
+
+                        <a class="gl-tag btn--e-brand-shadow" href="#"
+                           th:if="${!#strings.isEmpty(filter.categoryId)}"
+                           th:text="'Category: ' + ${filter.categoryName}"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" th:if="${products != null && products.size() > 0}">
+                <div class="col-md-4 text-center animate-box" th:each="product: ${products}">
+                    <div class="product">
+                        <div class="product-grid" th:style="'background-image:url(images/' + ${product.image} + ');'">
+                            <span th:if="${product.sale}" class="sale">Sale</span>
+                            <div class="inner">
+                                <form action="/cart/add" method="post" id="">
+                                    <div class="inner">
+
+                                        <p>
+
+
+                                            <input type="hidden" name="quantity" value="1">
+                                            <input type="hidden" name="id" th:value="${product.id}">
+                                            <input type="hidden" name="returnUrl" th:value="'/product-detail/' + ${product.id}">
+                                            <a href="#" class="icon" onclick="$(this).closest('form').submit()"><i
+                                                    class="icon-shopping-cart"></i></a>
+
+
+                                            <a th:href="'/product-detail/' + ${product.id}" class="icon"><i
+                                                    class="icon-eye"></i></a>
+                                        </p>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="desc">
+                            <h3><a href="single.html" th:text="${product.name}"></a></h3>
+                            <del th:if="${product.sale}" th:text="'$' + ${product.price}" style="color: lightgray"></del>
+                            <span class="price" th:text="'$' + ${product.sale ? product.salePrice : product.price}"></span>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" th:if="${products == null || products.size() < 1}">
+                <div class="col-12">
+                    <div class="alert alert-warning" role="alert">
+                        There are no published products!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="fragments/footer :: footer"></footer>
+</div>
+<div th:replace="fragments/scripts :: scripts"></div>
+
+</body>
+</html>

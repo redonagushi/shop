@@ -4,12 +4,16 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Generated;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.Type;
 
 import javax.persistence.*;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Entity
-@Table(name="Order")
+@Table(name="sz_order")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,20 +21,32 @@ import java.util.List;
 public class Order {
 
     @Id
-    @Column(name = "id", length = 10)
-    private Integer id;
+    @GeneratedValue(generator = "uuid2")
+    @GenericGenerator(name="uuid2", strategy = "uuid2")
+    @Column(name = "id", updatable = false, nullable = false)
+    @Type(type = "org.hibernate.type.UUIDCharType")
+    protected UUID id;
 
-    @Column(name = "user_id", length = 20)
-    private int userId;
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
 
-    @Column(name = "totalCost", length = 200)
-    private int totalCost;
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy="order")
-    private List<Order> orders;
+    @Column(name = "address")
+    protected String address;
 
-    @ManyToOne
-    @JoinColumn(name="user_id", nullable=false)
-    private User users ;
+    @Column(name = "total")
+    protected double total;
+
+    @Column(name = "user_id")
+    @Type(type = "org.hibernate.type.UUIDCharType")
+    protected UUID userId;
+
+    @Column(name = "username")
+    protected String userName;
+
+    @OneToMany(mappedBy = "order")
+    protected List<OrderItem> items;
 
 }

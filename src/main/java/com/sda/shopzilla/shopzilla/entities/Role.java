@@ -4,12 +4,14 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Generated;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.Type;
 
 import javax.persistence.*;
-import java.util.List;
+import java.util.UUID;
 
 @Entity
-@Table(name = "Role")
+@Table(name = "sz_role")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,13 +19,13 @@ import java.util.List;
 public class Role {
 
     @Id
-    @Column(name = "id", length = 10)
-    private Long id;
+    @GeneratedValue(generator = "uuid2")
+    @GenericGenerator(name="uuid2", strategy = "uuid2")
+    @Column(name = "id", updatable = false, nullable = false)
+    @Type(type = "org.hibernate.type.UUIDCharType")
+    protected UUID id;
 
-    @Column(name = "Name", length = 10)
-    private String Name;
-
-    @OneToMany(mappedBy="role")
-    private List<Role> roles;
+    @Column(name = "name")
+    private String name;
 
 }

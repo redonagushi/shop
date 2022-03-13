@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head"></head>
+
+<body>
+
+    <div id="page">
+        <nav th:replace="fragments/menu :: menu"></nav>
+
+        <div id="fh5co-product">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-10 col-md-offset-1 animate-box">
+                        <div class="owl-carousel owl-carousel-fullwidth product-carousel">
+                            <div class="item">
+                                <div class="active text-center">
+                                    <figure>
+                                        <img th:src="'/images/' + ${product.image}"  th:alt="${product.name}">
+                                    </figure>
+                                </div>
+                            </div>
+
+                            <div class="item">
+                                <div class="active text-center">
+                                    <figure>
+                                        <img th:src="'/images/' + ${product.featureImage}"  th:alt="${product.name}">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row animate-box">
+                            <div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+                                <h2 th:text="${product.name}"></h2>
+                                <p>
+                                    <form action="/cart/add" method="post">
+                                        <input type="hidden" name="quantity" value="1">
+                                        <input type="hidden" name="id" th:value="${product.id}">
+                                        <input type="hidden" name="returnUrl" th:value="'/product-detail/' + ${product.id}">
+                                        <button type="submit" class="btn btn-primary btn-outline btn-lg">Add to Cart</button>
+                                    </form>
+
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10 col-md-offset-1">
+                        <div class="fh5co-tabs animate-box">
+                            <ul class="fh5co-tab-nav">
+                                <li class="active"><a href="#" data-tab="1"><span class="icon visible-xs"><i
+                                        class="icon-file"></i></span><span class="hidden-xs">Product Details</span></a>
+                                </li>
+                            </ul>
+
+                            <!-- Tabs -->
+                            <div class="fh5co-tab-content-wrap">
+                                <div class="fh5co-tab-content tab-content active" data-tab-content="1">
+                                    <div class="col-md-10 col-md-offset-1">
+                                        <del th:if="${product.sale}" th:text="'$' + ${product.price}" style="color: lightgray"></del>
+                                        <span class="price" th:text="'$' + ${product.sale ? product.salePrice : product.price}"></span>
+                                        <h2 th:text="${product.name}"></h2>
+                                        <p th:text="${product.description}"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:replace="fragments/subscribe :: subscribe"></div>
+    </div>
+
+    <footer th:replace="fragments/footer :: footer"></footer>
+    <div th:replace="fragments/scripts :: scripts"></div>
+</body>
+</html>
