@@ -49,6 +49,9 @@
                             <input type="hidden" name="returnUrl" th:value="'/cart'">
                             <a href="#" class="btn btn-danger btn-xs btn-delete" th:data-id="${product.productId}"><i class="icon-trash2"></i></a>
                         </form>
+
+
+
                     </td>
                 </tr>
             </tbody>
@@ -60,10 +63,35 @@
                     <td><a href="/products" class="btn btn-warning"><i class="fa fa-angle-left"></i> Continue Shopping</a></td>
                     <td colspan="2" class="hidden-xs"></td>
                     <td class="hidden-xs text-center"><strong th:text="'Total: ' + ${cart.total} + ' $'"></strong></td>
-                    <td><a href="#" class="btn btn-success btn-block">Checkout <i class="fa fa-angle-right"></i></a></td>
                 </tr>
+
             </tfoot>
         </table>
+
+        <div class="btn btn-success btn-block"> <i class="fa fa-angle-right">
+            <form action="#">
+                <div class="row form-group">
+                    <div class="col-md-6">
+                        <!-- <label for="fname">First Name</label> -->
+                        <input type="text" id="fname" class="form-control" placeholder="Your firstname">
+                    </div>
+                    <div class="col-md-6">
+                        <!-- <label for="lname">Last Name</label> -->
+                        <input type="text" id="lname" class="form-control" placeholder="Your last name">
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <div class="col-md-12">
+                        <!-- <label for="email">Email</label> -->
+                        <input type="text" id="email" class="form-control" placeholder="Your email address">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Checkout" class="btn btn-primary">
+                </div>
+            </form>
+        </div>
 
         <div class="row" th:if="${cart== null || cart.size() < 1}">
             <div class="col-12">
